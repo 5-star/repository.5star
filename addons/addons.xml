@@ -82,7 +82,7 @@
 	</extension>
 </addon>
 
-<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.0.0" provider-name="Luis Rodrigues">
+<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.1.0" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -92,8 +92,8 @@
 	<extension point="kodi.context.item">
 		<menu id="kodi.core.main">
 			<item library="context.py">
-				<label>30010</label>
-				<visible>String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(Container.Content,movies) | String.IsEqual(Container.Content,tvshows)</visible>
+				<label>30120</label>
+				<visible>[String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)] + !String.StartsWith(Container.FolderPath,plugin://plugin.video.starmovies.org)</visible>
 			</item>
 		</menu>
 	</extension>
@@ -102,20 +102,22 @@
 		<summary lang="en_GB">Star Movies</summary>
 		<summary lang="pt_PT">Star Movies</summary>
 		<summary lang="pt_BR">Star Movies</summary>
-		<description lang="en_GB">Your www.starmovies.org lists in Kodi: rated, watchlist, favourites and watched. Rate titles from the context menu, keep your collection in sync and register automatically what you watch, from the library or any streaming addon.</description>
-		<description lang="pt_PT">As suas listas de www.starmovies.org no Kodi: avaliados, para ver, favoritos e vistos. Avalie títulos pelo menu de contexto, mantenha a coleção sincronizada e registe automaticamente o que vê, da biblioteca ou de qualquer addon de streaming.</description>
-		<description lang="pt_BR">Suas listas de www.starmovies.org no Kodi: avaliados, para assistir, favoritos e assistidos. Avalie títulos pelo menu de contexto, mantenha a coleção sincronizada e registre automaticamente o que assiste, da biblioteca ou de qualquer addon de streaming.</description>
+		<description lang="en_GB">Your www.starmovies.org lists in Kodi. Play what you already have in the library, open the rest in TMDb Helper, rate titles, mark them as watched and register automatically what you watch, from the library or any addon.</description>
+		<description lang="pt_PT">As suas listas de www.starmovies.org no Kodi. Reproduza o que já tem na biblioteca, abra o resto no TMDb Helper, avalie títulos, marque-os como vistos e registe automaticamente o que vê, da biblioteca ou de qualquer addon.</description>
+		<description lang="pt_BR">Suas listas de www.starmovies.org no Kodi. Reproduza o que já tem na biblioteca, abra o resto no TMDb Helper, avalie títulos, marque como assistidos e registre automaticamente o que assiste, da biblioteca ou de qualquer addon.</description>
 		<platform>all</platform>
 		<license>GPL-3.0-only</license>
 		<website>https://www.starmovies.org</website>
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
-		<news>7.0.0
-- Registers the movies and episodes watched (moved here from Last Played)
-- Background service rewritten for Kodi 20/21: collection sync after library updates works again
-- New settings format, account imported automatically from Last Played
-- Synchronisation rewritten: progress, results, works on Python 3, optional automatic collection sync
-- Portuguese translations
-- Lists and "Rate at StarMovies" rewritten for Python 3 / Kodi 20+ (context menu shows again)
+		<news>7.1.0
+- Uses the new StarMovies API: connect with a code approved at www.starmovies.org/link, or with an API key (no more user/password)
+- Main menu from the site: Watched, Rated, People I follow (with What's new), Movies, Shows and your lists, with posters, dates, ratings and pages
+- Titles in your library play directly; the others open in TMDb Helper
+- People you follow show their movies and TV shows in your library
+- Rate and mark watched / unwatched from the lists and the library, with your current rating selected
+- Keeps StarMovies up to date: what you watch, or mark watched / unwatched in the Kodi library (movies and TV shows)
+- Synchronise both ways in the settings (send / receive watched and ratings), with a list of what would change
+- Removed: collection sync and watchlist/favourites marking (not in the new API)
 		</news>
 		<assets>
 			<icon>icon.png</icon>
