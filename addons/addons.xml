@@ -1,53 +1,91 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
 
-<addon id="repository.5star" name="5Star Kodi addons" version="6.4.0" provider-name="Luis Rodrigues">
-    <extension point="xbmc.addon.repository" name="5Star Kodi addons">
-        <info compressed="false">https://raw.githubusercontent.com/5-star/repository.5star/master/addons/addons.xml</info>
-        <checksum>https://raw.githubusercontent.com/5-star/repository.5star/master/addons/addons.xml.md5</checksum>
-		<datadir zip="true">https://github.com/5-star/repository.5star/raw/master/zips/</datadir>
-    </extension> 
-    <extension point="xbmc.addon.metadata">
-        <summary>5Star Kodi addons</summary>
-        <description>5Star Kodi addons</description>
-        <platform>all</platform>
+<addon id="context.clean_remove" name="Clean Remove" version="7.6.0" provider-name="Luis Rodrigues">
+	<requires>
+		<import addon="xbmc.python" version="3.0.1"/>
+	</requires>
+	<extension point="kodi.context.item">
+		<menu id="kodi.core.main">
+			<item library="addon.py">
+				<label>30001</label>
+				<visible>[[String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,musicvideo) | String.IsEqual(ListItem.DBTYPE,tvshow)] + Integer.IsGreater(ListItem.DBID,0)] | [String.StartsWith(Container.FolderPath,favourites://) + String.Contains(ListItem.FileNameAndPath,PlayMedia)] | [String.IsEqual(Container.Content,files) + !String.IsEmpty(ListItem.FileNameAndPath) + !String.StartsWith(ListItem.FileNameAndPath,plugin://) + !String.StartsWith(Container.FolderPath,plugin://) + !String.IsEqual(ListItem.Label,..)]</visible>
+			</item>
+		</menu>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">Clean Remove</summary>
+		<summary lang="lt_LT">Pilnai Pašalinti</summary>
+		<summary lang="pt_PT">Remoção Limpa</summary>
+		<summary lang="pt_BR">Remoção Limpa</summary>
+		<description lang="en_GB">Removes a movie, TV show, episode, video or folder from the library and from the disk, together with its subtitles, artwork, NFO, trailers and cached thumbnails. No more orphan files left behind after "Remove from library". Shows what is going to be deleted before doing it.</description>
+		<description lang="lt_LT">Ištrina iš bibliotekos ir disko ne tik video failus, bet ir plakatus su subtitrais. Nebelieka pašalinių failų po trynimo.</description>
+		<description lang="pt_PT">Remove um filme, série, episódio, vídeo ou pasta da biblioteca e do disco, juntamente com legendas, imagens, NFO, trailers e miniaturas em cache. Acabaram os ficheiros órfãos depois de "Remover da biblioteca". Mostra o que vai ser apagado antes de o fazer.</description>
+		<description lang="pt_BR">Remove um filme, série, episódio, vídeo ou pasta da biblioteca e do disco, junto com legendas, imagens, NFO, trailers e miniaturas em cache. Chega de arquivos órfãos depois de "Remover da biblioteca". Mostra o que vai ser apagado antes de fazer.</description>
+		<disclaimer lang="en_GB">Files are permanently deleted. Use at your own risk.</disclaimer>
+		<disclaimer lang="pt_PT">Os ficheiros são apagados definitivamente. Use por sua conta e risco.</disclaimer>
+		<disclaimer lang="pt_BR">Os arquivos são apagados definitivamente. Use por sua conta e risco.</disclaimer>
+		<platform>all</platform>
+		<license>GPL-3.0-only</license>
+		<source>https://github.com/5-star/context.clean_remove</source>
+		<news>7.6.0
+- Safety: only the video's own files are deleted ("Movie 2" files stay when removing "Movie")
+- Safety: the library entry is only removed after the video was really deleted
+- Safety: video source folders are never deleted; whole folders only when no other video lives there
+- Removing a folder or TV show always asks; the confirmation lists what will be deleted
+- Works on network shares (smb://, nfs://), multi-part movies and BluRay/DVD folders
+- Thumbnails cleared through Kodi's API; library items inside a deleted folder are removed too
+- Setting to keep subtitles/artwork; Portuguese translations
+		</news>
 		<assets>
 			<icon>icon.png</icon>
+			<fanart>fanart.jpg</fanart>
 		</assets>
-    </extension>
+	</extension>
 </addon>
 
-<addon id="plugin.video.last_played" name="Last Played" version="6.4.0" provider-name="Luis Rodrigues">
+<addon id="plugin.video.last_played" name="Last Played" version="7.0.0" provider-name="Luis Rodrigues">
+	<requires>
+		<import addon="xbmc.python" version="3.0.1"/>
+	</requires>
 	<extension point="xbmc.python.pluginsource" library="addon.py">
 		<provides>video</provides>
 	</extension>
-	<extension point="xbmc.service" library="default.py" />
+	<extension point="xbmc.service" library="service.py"/>
 	<extension point="xbmc.addon.metadata">
+		<reuselanguageinvoker>true</reuselanguageinvoker>
 		<summary lang="en_GB">Last Played</summary>
-		<summary lang="en_US">Last Played</summary>
-		<summary lang="en_AU">Last Played</summary>
-		<summary lang="en_NZ">Last Played</summary>
-		<summary lang="pt_PT">Ultimos Vistos</summary>
-		<summary lang="pt_BR">Ultimos Vistos</summary>
-		<summary lang="sk_sk">Last Played (naposledy videné)</summary>
-		<description lang="en_GB">List of the last movies, episodes and music played, including streaming sources from any addon</description>
-		<description lang="en_US">List of the last movies, episodes and music played, including streaming sources from any addon</description>
-		<description lang="en_AU">List of the last movies, episodes and music played, including streaming sources from any addon</description>
-		<description lang="en_NZ">List of the last movies, episodes and music played, including streaming sources from any addon</description>
-		<description lang="pt_PT">Ultimos filmes, episodios e musicas tocadas, incluindo fontes de streaming de qualquer addon</description>
-		<description lang="pt_BR">Ultimos filmes, episodios e musicas tocadas, incluindo fontes de streaming de qualquer addon</description>
+		<summary lang="pt_PT">Últimos Vistos</summary>
+		<summary lang="pt_BR">Últimos Vistos</summary>
+		<summary lang="sk_SK">Last Played (naposledy videné)</summary>
+		<summary lang="zh_CN">最后播放</summary>
+		<description lang="en_GB">List of the last movies, episodes and music played, including streaming sources from any addon. Resume where you stopped with a single click.</description>
+		<description lang="pt_PT">Últimos filmes, episódios e músicas reproduzidos, incluindo fontes de streaming de qualquer addon. Retome onde parou com um só clique.</description>
+		<description lang="pt_BR">Últimos filmes, episódios e músicas reproduzidos, incluindo fontes de streaming de qualquer addon. Continue de onde parou com um só clique.</description>
 		<description lang="sk_SK">Naposledy prehrávané filmy, seriály a hudba, vrátane streamov z ľubovoľného doplnku</description>
-		<disclaimer lang="en_GB"></disclaimer>
+		<description lang="zh_CN">最近播放的电影、剧集和音乐列表，包括来自任何插件的流媒体资源</description>
 		<platform>all</platform>
-		<license>GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007</license>
+		<license>GPL-3.0-only</license>
 		<source>https://github.com/5-star/plugin.video.last_played</source>
+		<news>7.0.0
+- Rewritten for Kodi 20, 21 and 22 (new InfoTag API, new settings format)
+- Resume point, progress and watched status shown on every item
+- Group by type, source or date (fixes grouping by type)
+- Widget friendly paths (filter by type, source and limit)
+- Context menu: go to TV show, play through the original addon, clear history
+- Ignore very short plays, configurable history size
+		</news>
 		<assets>
 			<icon>icon.png</icon>
+			<fanart>fanart.jpg</fanart>
 		</assets>
 	</extension>
 </addon>
 
-<addon id="plugin.video.starmovies.org" name="Star Movies" version="6.4.0" provider-name="Luis Rodrigues">
+<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.0.0" provider-name="Luis Rodrigues">
+	<requires>
+		<import addon="xbmc.python" version="3.0.1"/>
+	</requires>
 	<extension point="xbmc.python.pluginsource" library="addon.py">
 		<provides>video</provides>
 	</extension>
@@ -55,82 +93,93 @@
 		<menu id="kodi.core.main">
 			<item library="context.py">
 				<label>30010</label>
-				<visible>StringCompare(Container.Content,movies) | StringCompare(Container.Content,tvshows)</visible>
+				<visible>String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(Container.Content,movies) | String.IsEqual(Container.Content,tvshows)</visible>
 			</item>
 		</menu>
 	</extension>
 	<extension point="xbmc.service" library="service.py" />
 	<extension point="xbmc.addon.metadata">
 		<summary lang="en_GB">Star Movies</summary>
-		<summary lang="en_US">Star Movies</summary>
-		<summary lang="en_AU">Star Movies</summary>
-		<summary lang="en_NZ">Star Movies</summary>
-		<description lang="en_GB">A Kodi Addon to display and manage Starmovies.org lists and ratings</description>
-		<description lang="en_US">A Kodi Addon to display and manage Starmovies.org lists and ratings</description>
-		<description lang="en_AU">A Kodi Addon to display and manage Starmovies.org lists and ratings</description>
-		<description lang="en_NZ">A Kodi Addon to display and manage Starmovies.org lists and ratings</description>
-		<disclaimer lang="en_GB"></disclaimer>
+		<summary lang="pt_PT">Star Movies</summary>
+		<summary lang="pt_BR">Star Movies</summary>
+		<description lang="en_GB">Your www.starmovies.org lists in Kodi: rated, watchlist, favourites and watched. Rate titles from the context menu, keep your collection in sync and register automatically what you watch, from the library or any streaming addon.</description>
+		<description lang="pt_PT">As suas listas de www.starmovies.org no Kodi: avaliados, para ver, favoritos e vistos. Avalie títulos pelo menu de contexto, mantenha a coleção sincronizada e registe automaticamente o que vê, da biblioteca ou de qualquer addon de streaming.</description>
+		<description lang="pt_BR">Suas listas de www.starmovies.org no Kodi: avaliados, para assistir, favoritos e assistidos. Avalie títulos pelo menu de contexto, mantenha a coleção sincronizada e registre automaticamente o que assiste, da biblioteca ou de qualquer addon de streaming.</description>
 		<platform>all</platform>
-		<license>GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007</license>
+		<license>GPL-3.0-only</license>
+		<website>https://www.starmovies.org</website>
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
+		<news>7.0.0
+- Registers the movies and episodes watched (moved here from Last Played)
+- Background service rewritten for Kodi 20/21: collection sync after library updates works again
+- New settings format, account imported automatically from Last Played
+- Synchronisation rewritten: progress, results, works on Python 3, optional automatic collection sync
+- Portuguese translations
+- Lists and "Rate at StarMovies" rewritten for Python 3 / Kodi 20+ (context menu shows again)
+		</news>
 		<assets>
 			<icon>icon.png</icon>
+			<fanart>fanart.jpg</fanart>
 		</assets>
 	</extension>
 </addon>
 
-<addon id="context.clean_remove" name="Clean Remove" version="6.1.0" provider-name="Luis Rodrigues">
-	<extension point="kodi.context.item">
-		<menu id="kodi.core.main">
-			<item library="addon.py">
-				<label>30001</label>
-				<visible>String.IsEqual(ListItem.dbtype,movie) | String.IsEqual(ListItem.dbtype,episode) | String.IsEqual(ListItem.dbtype,musicvideo) | String.IsEqual(Container.Content,files)</visible>
-			</item>
-		</menu>
+<addon id="repository.5star" name="5Star Kodi addons" version="7.0.0" provider-name="Luis Rodrigues">
+	<extension point="xbmc.addon.repository" name="5Star Kodi addons">
+		<dir>
+			<info compressed="false">https://raw.githubusercontent.com/5-star/repository.5star/master/addons/addons.xml</info>
+			<checksum>https://raw.githubusercontent.com/5-star/repository.5star/master/addons/addons.xml.md5</checksum>
+			<datadir zip="true">https://raw.githubusercontent.com/5-star/repository.5star/master/zips/</datadir>
+			<hashes>sha256</hashes>
+		</dir>
 	</extension>
 	<extension point="xbmc.addon.metadata">
-		<summary lang="en_GB">Clean Remove</summary>
-		<summary lang="en_US">Clean Remove</summary>
-		<summary lang="en_AU">Clean Remove</summary>
-		<summary lang="en_NZ">Clean Remove</summary>
-		<description lang="en_GB">Removes item from library and disk, together with fanart and subtitles. No more orphan files left behind after Remove from library</description>
-		<description lang="en_US">Removes item from library and disk, together with fanart and subtitles. No more orphan files left behind after Remove from library</description>
-		<description lang="en_NZ">Removes item from library and disk, together with fanart and subtitles. No more orphan files left behind after Remove from library</description>
-		<description lang="en_AU">Removes item from library and disk, together with fanart and subtitles. No more orphan files left behind after Remove from library</description>
-		<disclaimer lang="en_GB"></disclaimer>
-		<language></language>
+		<summary lang="en_GB">5Star Kodi addons</summary>
+		<summary lang="pt_PT">Addons Kodi 5Star</summary>
+		<description lang="en_GB">Last Played, Star Movies, Clean Remove and AutoSRT.</description>
+		<description lang="pt_PT">Last Played (Últimos Vistos), Star Movies, Clean Remove e AutoSRT.</description>
 		<platform>all</platform>
-		<license>GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007</license>
-		<forum></forum>
-		<website></website>
-		<email></email>
-		<source>https://github.com/5-star/context.clean_remove</source>
+		<license>GPL-3.0-only</license>
+		<source>https://github.com/5-star/repository.5star</source>
+		<news>7.0.0
+- Much smaller download (the repository zip no longer includes every addon)
+- Addon icons shown when browsing the repository
+- Downloads verified with SHA-256
+		</news>
 		<assets>
 			<icon>icon.png</icon>
+			<fanart>fanart.jpg</fanart>
 		</assets>
 	</extension>
 </addon>
 
-<addon id="service.autoSRT" name="AutoSRT (Unofficial)" version="6.1.0" provider-name="schumi2004,Mafarricos,rodrigl">
-	<extension point="xbmc.service" library="default.py" start="login" />
-	<extension point="xbmc.python.script" library="default.py">
+<addon id="service.autoSRT" name="AutoSRT (Unofficial)" version="7.0.0" provider-name="schumi2004, Mafarricos, rodrigl">
+	<requires>
+		<import addon="xbmc.python" version="3.0.1"/>
+	</requires>
+	<extension point="xbmc.service" library="service.py" start="login"/>
+	<extension point="xbmc.python.script" library="script.py">
 		<provides>executable</provides>
 	</extension>
 	<extension point="xbmc.addon.metadata">
-		<summary lang="en_GB">Search for Subtitles on Play if missing</summary>
-		<summary lang="en_US">Search for Subtitles on Play if missing</summary>
-		<summary lang="en_AU">Search for Subtitles on Play if missing</summary>
-		<summary lang="en_NZ">Search for Subtitles on Play if missing</summary>
-		<description lang="en_GB">Auto Search for Subtitles on Playback start if no SRT file is found.[CR][CR]Icon credits goes to zNET Computer Solutions http://www.znet</description>
-		<description lang="en_US">Auto Search for Subtitles on Playback start if no SRT file is found.[CR][CR]Icon credits goes to zNET Computer Solutions http://www.znetcs.pl</description>
-		<description lang="en_AU">Auto Search for Subtitles on Playback start if no SRT file is found.[CR][CR]Icon credits goes to zNET Computer Solutions http://www.znetcs.pl</description>
-		<description lang="en_NZ">Auto Search for Subtitles on Playback start if no SRT file is found.[CR][CR]Icon credits goes to zNET Computer Solutions http://www.znetcs.pl</description>
-		<summary lang="pt_PT">Pesquisa Automática por legendas no Play se não existir SRT</summary>
-		<summary lang="pt_BR">Pesquisa Automática por legendas no Play se não existir SRT</summary>
-		<description lang="pt_PT">Pesquisa Automática por legendas na reprodução se não existir um ficheiro SRT de legendas.</description>
-		<description lang="pt_BR">Pesquisa Automática por legendas na reprodução se não existir um ficheiro SRT de legendas.</description>	
+		<summary lang="en_GB">Search for subtitles on play when they are missing</summary>
+		<summary lang="pt_PT">Pesquisa legendas ao reproduzir quando não existem</summary>
+		<summary lang="pt_BR">Pesquisa legendas ao reproduzir quando não existem</summary>
+		<description lang="en_GB">Opens Kodi's subtitle search automatically when a video starts without subtitles in your language - embedded or as a file. Exclusions by duration, folder, words, Live TV, HTTP streams and music videos.[CR][CR]Icon credits go to zNET Computer Solutions http://www.znetcs.pl</description>
+		<description lang="pt_PT">Abre automaticamente a pesquisa de legendas do Kodi quando um vídeo começa sem legendas no seu idioma - embutidas ou em ficheiro. Exclusões por duração, pasta, palavras, TV ao vivo, streams HTTP e vídeos musicais.[CR][CR]Ícone de zNET Computer Solutions http://www.znetcs.pl</description>
+		<description lang="pt_BR">Abre automaticamente a pesquisa de legendas do Kodi quando um vídeo começa sem legendas no seu idioma - embutidas ou em arquivo. Exclusões por duração, pasta, palavras, TV ao vivo, streams HTTP e vídeos musicais.[CR][CR]Ícone de zNET Computer Solutions http://www.znetcs.pl</description>
 		<platform>all</platform>
-		<language>en</language>
+		<license>GPL-2.0</license>
+		<source>https://github.com/5-star/service.autoSRT</source>
+		<news>7.0.0
+- Rewritten for Kodi 20+
+- Embedded subtitles and the files Kodi loads (Subs folder, custom subtitle folder) now count
+- Only subtitles in your languages count (default: Kodi's preferred subtitle language); forced subtitles do not
+- Any subtitle format and language tag (Movie.pt.srt, Movie.por.ass, ...) instead of fixed extensions
+- Fix: "Exclude HTTP" now also excludes https streams; ignored words are case insensitive
+- Starting the addon from Programs opens the settings instead of a second service
+- Portuguese translations
+		</news>
 		<assets>
 			<icon>icon.png</icon>
 		</assets>

@@ -1,3 +1,4 @@
+[B]7.0.0[/B] - Lean repository zip, addon icons, SHA-256 verified downloads, Last Played 7 and Star Movies 7
 [B]6.1.0[/B] - Kodi 20
 [B]1.0.8[/B] - LastPlayed Kodi 18
 [B]1.0.4[/B] - autoSRT
