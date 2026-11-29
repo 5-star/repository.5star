@@ -82,7 +82,7 @@
 	</extension>
 </addon>
 
-<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.1.0" provider-name="Luis Rodrigues">
+<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.0.0" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -109,7 +109,7 @@
 		<license>GPL-3.0-only</license>
 		<website>https://www.starmovies.org</website>
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
-		<news>7.1.0
+		<news>7.0.0
 - Uses the new StarMovies API: connect with a code approved at www.starmovies.org/link, or with an API key (no more user/password)
 - Main menu from the site: Watched, Rated, People I follow (with What's new), Movies, Shows and your lists, with posters, dates, ratings and pages
 - Titles in your library play directly; the others open in TMDb Helper
