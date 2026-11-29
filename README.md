@@ -8,12 +8,67 @@ Kodi repository for the 5 Star addons:
 | Clean Remove (`context.clean_remove`) | 7.6.0 | 20+ |
 | AutoSRT (`service.autoSRT`) | 7.0.0 | 20+ |
 
+> [!IMPORTANT]
+> **Using Kodi 20, 21 or 22 and no updates appear?** Reinstall the repository once — see
+> [No new versions appear](#no-new-versions-appear--não-aparecem-versões-novas) below.
+> **Usa Kodi 20, 21 ou 22 e não aparecem atualizações?** Reinstale o repositório uma vez — veja abaixo.
+
 ## Install
-1. Download [repository.5star-7.0.0.zip](https://raw.githubusercontent.com/5-star/repository.5star/master/zips/repository.5star/repository.5star-7.0.0.zip)
-   (also available at https://www.starmovies.org/5star.zip)
+1. Download [5star.zip](https://www.starmovies.org/5star.zip)
+   (same file on GitHub: [repository.5star-7.0.0.zip](https://raw.githubusercontent.com/5-star/repository.5star/master/zips/repository.5star/repository.5star-7.0.0.zip))
 2. Kodi: *Settings → Add-ons → Install from zip file* and pick the downloaded file
    (enable *Unknown sources* first if Kodi asks)
 3. *Install from repository → 5Star Kodi addons* and choose the addons
+
+## No new versions appear / Não aparecem versões novas
+
+### English
+Repository versions **6.4.0 and older** use an `addon.xml` format that **Kodi 20 and newer no longer accept**.
+Kodi keeps them installed but never reads the repository again, so neither the repository nor the addons
+are updated. Your Kodi log shows:
+
+```
+Repository add-on repository.5star uses old schema definition for the repository extension point! This is no longer supported
+```
+
+**Fix: install the new repository once, over the old one.** Your addons, their settings and the
+Last Played history are kept.
+
+1. Download [5star.zip](https://www.starmovies.org/5star.zip) on the device
+   (Android: open the link in the browser, it goes to the *Download* folder).
+2. Kodi: *Settings → System → Add-ons* → enable **Unknown sources**.
+3. *Settings → Add-ons → **Install from zip file*** → pick `5star.zip`
+   (Android: *External storage* → *Download*; if Kodi cannot see the folder, give Kodi storage access in Android's app settings).
+4. *Add-ons → My add-ons → Add-on repository → 5Star Kodi addons* must now show **7.0.0**.
+5. Open its context menu (long press / `C`) → **Check for updates**.
+6. The addons update automatically, or appear in *Add-ons → Available updates*
+   (depends on *Settings → Add-ons → Updates*). Restart Kodi at the end.
+
+Kodi 19: the 7.x addons need Kodi 20 or newer, Kodi 19 stays on the 6.x versions.
+
+### Português
+As versões do repositório **6.4.0 e anteriores** usam um formato de `addon.xml` que **o Kodi 20 e mais recentes já não aceitam**.
+O Kodi mantém-nas instaladas mas nunca mais lê o repositório, por isso nem o repositório nem os addons
+são atualizados. O log do Kodi mostra:
+
+```
+Repository add-on repository.5star uses old schema definition for the repository extension point! This is no longer supported
+```
+
+**Solução: instalar o repositório novo uma vez, por cima do antigo.** Os addons, as definições e o
+histórico do Last Played mantêm-se.
+
+1. Descarregue o [5star.zip](https://www.starmovies.org/5star.zip) no próprio dispositivo
+   (Android: abra o link no browser, fica na pasta *Download*).
+2. Kodi: *Definições → Sistema → Add-ons* → ligar **Fontes desconhecidas**.
+3. *Definições → Add-ons → **Instalar a partir de ficheiro zip*** → escolher o `5star.zip`
+   (Android: *Armazenamento externo* → *Download*; se o Kodi não vir a pasta, dê-lhe acesso ao armazenamento nas definições de apps do Android).
+4. *Add-ons → Os meus add-ons → Repositório de add-ons → 5Star Kodi addons* deve mostrar **7.0.0**.
+5. No menu de contexto (toque longo / `C`) → **Procurar atualizações**.
+6. Os addons atualizam sozinhos, ou aparecem em *Add-ons → Atualizações disponíveis*
+   (depende de *Definições → Add-ons → Atualizações*). No fim, reinicie o Kodi.
+
+Kodi 19: os addons 7.x precisam do Kodi 20 ou mais recente; o Kodi 19 fica nas versões 6.x.
 
 ## Publishing a new version (maintainers)
 1. Bump `version` in the addon's `addon.xml` (and its `<news>` / changelog)
