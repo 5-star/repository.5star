@@ -95,6 +95,10 @@
 				<label>30120</label>
 				<visible>[String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)] + !String.StartsWith(Container.FolderPath,plugin://plugin.video.starmovies.org)</visible>
 			</item>
+			<item library="context_lists.py">
+				<label>30179</label>
+				<visible>[String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)] + !String.StartsWith(Container.FolderPath,plugin://plugin.video.starmovies.org)</visible>
+			</item>
 		</menu>
 	</extension>
 	<extension point="xbmc.service" library="service.py" />
@@ -111,11 +115,12 @@
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
 		<news>7.0.0
 - Uses the new StarMovies API: connect with a code approved at www.starmovies.org/link, or with an API key (no more user/password)
-- Main menu from the site: Watched, Rated, People I follow (with What's new), Movies, Shows and your lists, with posters, dates, ratings and pages
+- Main menu from the site: Activity (Watched, Rated, People I follow), Library (Movies, Shows) and your lists
+- Whole lists with posters, year, runtime, watched status, rating and dates; Kodi's Sort by works on them
 - Titles in your library play directly; the others open in TMDb Helper
-- People you follow show their movies and TV shows in your library
-- Rate and mark watched / unwatched from the lists and the library, with your current rating selected
-- Keeps StarMovies up to date: what you watch, or mark watched / unwatched in the Kodi library (movies and TV shows)
+- People you follow: every title of the person with role, watched, your rating and lists; What's new
+- Rate (current rating selected), mark watched / unwatched and add to / remove from your lists, from the lists and the library
+- Keeps StarMovies up to date with what you watch or mark watched / unwatched in the Kodi library (movies and TV shows)
 - Synchronise both ways in the settings (send / receive watched and ratings), with a list of what would change
 - Removed: collection sync and watchlist/favourites marking (not in the new API)
 		</news>
