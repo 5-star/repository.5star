@@ -83,6 +83,26 @@
 	</extension>
 </addon>
 
+<addon id="plugin.video.myIPTV" name="myIPTV" version="1.16.1" provider-name="Luis Rodrigues">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>video</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">IPTV player for M3U and Xtream Codes playlists</summary>
+    <summary lang="pt_PT">Leitor IPTV para listas M3U e Xtream Codes</summary>
+    <description lang="en_GB">Add M3U/M3U8 and Xtream Codes (CX) IPTV services (also from your phone or computer at www.starmovies.org/myiptv), browse Live TV, Movies and Series, watch past programmes (catch-up), see the TV guide (EPG), create your own channel lists, hide groups or channels you don't want to see, and search everything at once.</description>
+    <description lang="pt_PT">Adicione serviços IPTV M3U/M3U8 e Xtream Codes (CX) (também pelo telemóvel ou computador em www.starmovies.org/myiptv), navegue em TV em Direto, Filmes e Séries, veja programas já transmitidos (catch-up), consulte a programação (EPG), crie as suas próprias listas de canais, esconda grupos ou canais que não quer ver e pesquise em tudo de uma vez.</description>
+    <platform>all</platform>
+    <license>MIT</license>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+  </extension>
+</addon>
+
 <addon id="plugin.video.starmovies.org" name="Star Movies" version="7.0.0" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
