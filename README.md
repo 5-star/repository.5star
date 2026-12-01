@@ -20,6 +20,14 @@ Kodi repository for the 5 Star addons:
    (enable *Unknown sources* first if Kodi asks)
 3. *Install from repository → 5Star Kodi addons* and choose the addons
 
+> **Do not install from GitHub's "Code → Download ZIP" or "Source code (zip)".** GitHub generates those files
+> and the folder inside is named like `repository.5star-master` instead of `repository.5star`, so Kodi cannot install it. Use `5star.zip`
+> above, or the zip in the [Releases](https://github.com/5-star/repository.5star/releases/latest).
+
+> **Não instale a partir de "Code → Download ZIP" nem de "Source code (zip)" do GitHub.** Esses ficheiros são gerados
+> pelo GitHub e a pasta lá dentro chama-se, por exemplo, `repository.5star-master` em vez de `repository.5star`, por isso o Kodi não
+> consegue instalar. Use o `5star.zip` acima, ou o zip em [Releases](https://github.com/5-star/repository.5star/releases/latest).
+
 ## No new versions appear / Não aparecem versões novas
 
 ### English
