@@ -106,7 +106,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.0.0" provider-name="Luis Rodrigues">
+<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.0.1" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -137,7 +137,11 @@
 		<license>GPL-3.0-only</license>
 		<website>https://www.starmovies.org</website>
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
-		<news>7.0.0
+		<news>7.0.1
+- Lists load 50 titles at a time again, with a "Next page" entry, so they open fast on slow devices
+- Sort by is the standard one again: the site's order, title and year
+
+7.0.0
 - Uses the new StarMovies API: connect with a code approved at www.starmovies.org/link, or with an API key (no more user/password)
 - Main menu from the site: Activity (Watched, Rated, People I follow), Library (Movies, Shows) and your lists
 - Whole lists with posters, year, runtime, watched status, rating and dates; Kodi's Sort by works on them
