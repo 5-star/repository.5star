@@ -132,6 +132,8 @@ def build_index(keep):
 
     os.makedirs(os.path.dirname(ADDONS_XML), exist_ok=True)
     content = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<addons>\n\n%s\n\n</addons>\n' % '\n\n'.join(entries)
+    # Always LF: git may convert CRLF on commit, and the md5 must match what GitHub serves
+    content = content.replace('\r\n', '\n').replace('\r', '\n')
     ET.fromstring(content.encode('utf-8'))  # must be valid XML
     with open(ADDONS_XML, 'w', encoding='utf-8', newline='\n') as handle:
         handle.write(content)
