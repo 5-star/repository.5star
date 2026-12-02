@@ -90,7 +90,7 @@
 	</extension>
 </addon>
 
-<addon id="plugin.video.myIPTV" name="myIPTV" version="1.19.6" provider-name="Luis Rodrigues">
+<addon id="plugin.video.myIPTV" name="myIPTV" version="1.19.7" provider-name="Luis Rodrigues">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
