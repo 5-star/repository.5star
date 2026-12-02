@@ -3,7 +3,7 @@ Kodi repository for the 5 Star addons:
 
 | Addon | Version | Kodi |
 |-------|---------|------|
-| Last Played (`plugin.video.last_played`) | 7.0.1 | 20+ |
+| Last Played (`plugin.video.last_played`) | 7.1.0 | 20+ |
 | Star Movies (`plugin.video.starmovies.org`) | 7.0.2 | 20+ |
 | Clean Remove (`context.clean_remove`) | 7.6.0 | 20+ |
 | AutoSRT (`service.autoSRT`) | 7.0.0 | 20+ |
