@@ -106,7 +106,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.0.1" provider-name="Luis Rodrigues">
+<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.0.2" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -137,7 +137,11 @@
 		<license>GPL-3.0-only</license>
 		<website>https://www.starmovies.org</website>
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
-		<news>7.0.1
+		<news>7.0.2
+- Pages open faster: the Kodi library is read once into a small local database (kept between sessions) and each page only looks up its own titles. It is rebuilt only when the library changes
+- Every list of titles and people is shown as videos, so Kodi's "unwatched only" filter is no longer shared with the movies and TV shows of the library
+
+7.0.1
 - Lists load 50 titles at a time again, with a "Next page" entry, so they open fast on slow devices
 - Sort by is the standard one again: the site's order, title and year
 
