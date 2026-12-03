@@ -221,7 +221,7 @@
 	</extension>
 </addon>
 
-<addon id="service.autoSRT" name="AutoSRT (Unofficial)" version="7.1.0" provider-name="schumi2004, Mafarricos, rodrigl">
+<addon id="service.autoSRT" name="AutoSRT" version="7.1.1" provider-name="schumi2004, Mafarricos, rodrigl">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -239,7 +239,11 @@
 		<platform>all</platform>
 		<license>GPL-2.0</license>
 		<source>https://github.com/5-star/service.autoSRT</source>
-		<news>7.1.0
+		<news>7.1.1
+- The subtitle language is no longer an addon setting: it always comes from Kodi's preferred subtitle language
+- Name is now just AutoSRT
+
+7.1.0
 - Only movies and episodes are checked: other videos, music videos, Live TV and IPTV (myIPTV, PVR) are always ignored (the "Exclude Live TV" and "Exclude music videos" options are gone)
 - Episodes and movies played by addons count too, even when they are not in the library
 - Kodi's subtitle language setting is followed in full: "default" uses the interface language, "none" and "forced only" search for nothing
