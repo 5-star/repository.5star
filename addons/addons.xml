@@ -221,7 +221,7 @@
 	</extension>
 </addon>
 
-<addon id="service.autoSRT" name="AutoSRT (Unofficial)" version="7.0.0" provider-name="schumi2004, Mafarricos, rodrigl">
+<addon id="service.autoSRT" name="AutoSRT (Unofficial)" version="7.1.0" provider-name="schumi2004, Mafarricos, rodrigl">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -233,13 +233,19 @@
 		<summary lang="en_GB">Search for subtitles on play when they are missing</summary>
 		<summary lang="pt_PT">Pesquisa legendas ao reproduzir quando não existem</summary>
 		<summary lang="pt_BR">Pesquisa legendas ao reproduzir quando não existem</summary>
-		<description lang="en_GB">Opens Kodi's subtitle search automatically when a video starts without subtitles in your language - embedded or as a file. Exclusions by duration, folder, words, Live TV, HTTP streams and music videos.[CR][CR]Icon credits go to zNET Computer Solutions http://www.znetcs.pl</description>
-		<description lang="pt_PT">Abre automaticamente a pesquisa de legendas do Kodi quando um vídeo começa sem legendas no seu idioma - embutidas ou em ficheiro. Exclusões por duração, pasta, palavras, TV ao vivo, streams HTTP e vídeos musicais.[CR][CR]Ícone de zNET Computer Solutions http://www.znetcs.pl</description>
-		<description lang="pt_BR">Abre automaticamente a pesquisa de legendas do Kodi quando um vídeo começa sem legendas no seu idioma - embutidas ou em arquivo. Exclusões por duração, pasta, palavras, TV ao vivo, streams HTTP e vídeos musicais.[CR][CR]Ícone de zNET Computer Solutions http://www.znetcs.pl</description>
+		<description lang="en_GB">Opens Kodi's subtitle search automatically when a movie or episode starts without subtitles in your language - embedded or as a file. Other videos, music videos, Live TV and IPTV are ignored. Exclusions by duration, folder, words and HTTP streams.[CR][CR]Icon credits go to zNET Computer Solutions http://www.znetcs.pl</description>
+		<description lang="pt_PT">Abre automaticamente a pesquisa de legendas do Kodi quando um filme ou episódio começa sem legendas no seu idioma - embutidas ou em ficheiro. Outros vídeos, vídeos musicais, TV ao vivo e IPTV são ignorados. Exclusões por duração, pasta, palavras e streams HTTP.[CR][CR]Ícone de zNET Computer Solutions http://www.znetcs.pl</description>
+		<description lang="pt_BR">Abre automaticamente a pesquisa de legendas do Kodi quando um filme ou episódio começa sem legendas no seu idioma - embutidas ou em arquivo. Outros vídeos, vídeos musicais, TV ao vivo e IPTV são ignorados. Exclusões por duração, pasta, palavras e streams HTTP.[CR][CR]Ícone de zNET Computer Solutions http://www.znetcs.pl</description>
 		<platform>all</platform>
 		<license>GPL-2.0</license>
 		<source>https://github.com/5-star/service.autoSRT</source>
-		<news>7.0.0
+		<news>7.1.0
+- Only movies and episodes are checked: other videos, music videos, Live TV and IPTV (myIPTV, PVR) are always ignored (the "Exclude Live TV" and "Exclude music videos" options are gone)
+- Episodes and movies played by addons count too, even when they are not in the library
+- Kodi's subtitle language setting is followed in full: "default" uses the interface language, "none" and "forced only" search for nothing
+- A subtitle named "forced" is recognised as forced also by its name
+
+7.0.0
 - Rewritten for Kodi 20+
 - Embedded subtitles and the files Kodi loads (Subs folder, custom subtitle folder) now count
 - Only subtitles in your languages count (default: Kodi's preferred subtitle language); forced subtitles do not
