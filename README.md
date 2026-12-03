@@ -6,7 +6,7 @@ Kodi repository for the 5 Star addons:
 | Last Played (`plugin.video.last_played`) | 7.1.3 | 20+ |
 | Star Movies (`plugin.video.starmovies.org`) | 7.1.3 | 20+ |
 | Clean Remove (`context.clean_remove`) | 7.7.0 | 20+ |
-| AutoSRT (`service.autoSRT`) | 7.0.0 | 20+ |
+| AutoSRT (`service.autoSRT`) | 7.1.0 | 20+ |
 | myIPTV (`plugin.video.myIPTV`) | 1.19.7 | 19+ |
 
 > [!IMPORTANT]
