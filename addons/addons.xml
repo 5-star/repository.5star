@@ -128,7 +128,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.1.3" provider-name="Luis Rodrigues">
+<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.1.4" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -159,7 +159,10 @@
 		<license>GPL-3.0-only</license>
 		<website>https://www.starmovies.org</website>
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
-		<news>7.1.3
+		<news>7.1.4
+- Lists of the people you follow (and the news): the year is shown after each title and the titles are sorted newest first (by release date, else by year) within each page
+
+7.1.3
 - Version aligned with Last Played 7.1.3; no other change
 
 7.1.2
