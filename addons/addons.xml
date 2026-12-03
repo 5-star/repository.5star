@@ -44,7 +44,7 @@
 	</extension>
 </addon>
 
-<addon id="plugin.video.last_played" name="Last Played" version="7.1.0" provider-name="Luis Rodrigues">
+<addon id="plugin.video.last_played" name="Last Played" version="7.1.2" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -67,7 +67,11 @@
 		<platform>all</platform>
 		<license>GPL-3.0-only</license>
 		<source>https://github.com/5-star/plugin.video.last_played</source>
-		<news>7.1.0
+		<news>7.1.2
+- Context menu: "Play in Umbrella" for movies and videos that are not in the library (only when Umbrella is enabled; never for IPTV); every option starts with "LastPlayed:"
+- A small coloured symbol in front of each title tells movies, episodes, music, videos and IPTV apart
+
+7.1.0
 - New option IPTV (off by default): records the channels watched in myIPTV
 - Settings: "TV" renamed to "TV Shows", new section "Limits and exclusions"
 
@@ -111,7 +115,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.1.1" provider-name="Luis Rodrigues">
+<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.1.2" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -142,7 +146,10 @@
 		<license>GPL-3.0-only</license>
 		<website>https://www.starmovies.org</website>
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
-		<news>7.1.1
+		<news>7.1.2
+- "Play in Umbrella" now starts the movie with Umbrella's own play call (the stream chosen in its dialog plays)
+
+7.1.1
 - New context entry "Play in Umbrella" on movies that are not in the library (when Umbrella is installed)
 - The addon's own "Mark as watched / unwatched" entries are gone: use the standard Kodi mark
 
