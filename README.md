@@ -3,11 +3,11 @@ Kodi repository for the 5 Star addons:
 
 | Addon | Version | Kodi |
 |-------|---------|------|
-| Last Played (`plugin.video.last_played`) | 7.1.3 | 20+ |
+| Last Played (`plugin.video.last_played`) | 7.1.4 | 20+ |
 | Star Movies (`plugin.video.starmovies.org`) | 7.1.4 | 20+ |
 | Clean Remove (`context.clean_remove`) | 7.8.0 | 20+ |
 | AutoSRT (`service.autoSRT`) | 7.1.1 | 20+ |
-| myIPTV (`plugin.video.myIPTV`) | 1.19.8 | 19+ |
+| myIPTV (`plugin.video.myIPTV`) | 1.19.9 | 19+ |
 
 > [!IMPORTANT]
 > **Using Kodi 20, 21 or 22 and no updates appear?** Reinstall the repository once — see
