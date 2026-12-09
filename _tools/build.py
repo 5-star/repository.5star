@@ -9,7 +9,8 @@ The repository addon itself (this folder) is always packaged.
 
 Then, for every addon found in zips/, the newest zip is used to regenerate
 addons/addons.xml, addons/addons.xml.md5 and a .sha256 file for each zip.
-With --keep N only the newest N versions of each addon are kept.
+With --keep N only the newest N versions of the addons given as ADDON_DIR are kept; the zips of
+the other addons are never removed.
 """
 import argparse
 import hashlib
@@ -88,9 +89,11 @@ def package(source, force=False):
                     archive.write(path, arcname)
                     count += 1
         print('  %-32s %-8s %d files, %d KB' % (addon_id, version, count, os.path.getsize(target) // 1024))
+    return addon_id
 
 
-def build_index(keep):
+def build_index(keep, keep_ids=()):
+    """keep: how many versions to leave of the addons in keep_ids (the ones just packaged); 0 = all."""
     entries = []
     for addon_id in sorted(os.listdir(ZIPS)):
         folder = os.path.join(ZIPS, addon_id)
@@ -104,7 +107,7 @@ def build_index(keep):
         if not found:
             continue
         found.sort(reverse=True)
-        if keep:
+        if keep and addon_id in keep_ids:
             for _, version, path in found[keep:]:
                 os.remove(path)
                 if os.path.exists(path + '.sha256'):
@@ -147,15 +150,14 @@ def build_index(keep):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('addons', nargs='*', help='addon source folders to package')
-    parser.add_argument('--keep', type=int, default=0, help='keep only the newest N versions of each addon')
+    parser.add_argument('--keep', type=int, default=0, help='keep only the newest N versions of the addons given')
     parser.add_argument('--force', action='store_true', help='rebuild zips that already exist')
     args = parser.parse_args()
     print('Packaging')
     package(REPO_DIR, force=args.force)
-    for folder in args.addons:
-        package(folder, force=args.force)
+    published = {package(folder, force=args.force) for folder in args.addons}
     print('Index')
-    build_index(args.keep)
+    build_index(args.keep, published)
     print('Done: %s' % ADDONS_XML)
 
 
