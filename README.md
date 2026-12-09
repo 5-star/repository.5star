@@ -8,6 +8,7 @@ Kodi repository for the 5 Star addons:
 | Clean Remove (`context.clean_remove`) | 7.8.0 | 20+ |
 | AutoSRT (`service.autoSRT`) | 7.1.1 | 20+ |
 | myIPTV (`plugin.video.myIPTV`) | 1.20.0 | 19+ |
+| myKodi (`plugin.program.mykodi`) | 1.0.0 | 19+ |
 
 > [!IMPORTANT]
 > **Using Kodi 20, 21 or 22 and no updates appear?** Reinstall the repository once — see
