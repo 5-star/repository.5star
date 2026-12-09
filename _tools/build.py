@@ -23,9 +23,11 @@ REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ZIPS = os.path.join(REPO_DIR, 'zips')
 ADDONS_XML = os.path.join(REPO_DIR, 'addons', 'addons.xml')
 
-EXCLUDE_DIRS = {'.git', '.github', '.vscode', '.idea', '__pycache__', '_tools', 'zips', 'addons'}
+EXCLUDE_DIRS = {'.git', '.github', '.vscode', '.idea', '.claude', '__pycache__', '_tools', 'zips', 'addons', 'Scripts'}
 EXCLUDE_FILES = {'.gitignore', '.gitattributes', 'Thumbs.db', '.DS_Store', 'desktop.ini'}
 EXCLUDE_EXT = ('.pyc', '.pyo', '.bak', '.tmp', '.zip')
+# Notes for Claude Code stay with the source, never in a published zip (any letter case)
+EXCLUDE_FILES_ANY_CASE = {'claude.md', 'claude.local.md'}
 # The repository addon must only contain its own description
 REPO_FILES = {'addon.xml', 'icon.png', 'fanart.jpg', 'LICENSE.txt', 'changelog.txt'}
 
@@ -76,7 +78,8 @@ def package(source, force=False):
                 if rel_folder != '.':
                     archive.writestr('%s/%s/' % (addon_id, rel_folder.replace(os.sep, '/')), '')
                 for name in sorted(files):
-                    if name in EXCLUDE_FILES or name.lower().endswith(EXCLUDE_EXT):
+                    if (name in EXCLUDE_FILES or name.lower() in EXCLUDE_FILES_ANY_CASE
+                            or name.lower().endswith(EXCLUDE_EXT)):
                         continue
                     if is_repo and name not in REPO_FILES:
                         continue
