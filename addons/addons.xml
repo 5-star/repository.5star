@@ -53,6 +53,34 @@
 	</extension>
 </addon>
 
+<addon id="plugin.program.mykodi" name="myKodi" version="1.0.0" provider-name="Luis Rodrigues">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Maintenance tools for Kodi</summary>
+    <summary lang="pt_PT">Ferramentas de manutenção do Kodi</summary>
+    <description lang="en_GB">Kodi maintenance in one place: videos in the sources that the library did not recognise, duplicate movies, library update and clean, thumbnail and package clean-up, subtitle timing (move or sync with what is being said, drift included), settings, add-ons and add-on data passed from one Kodi to another with a code and the errors of Kodi's log.</description>
+    <description lang="pt_PT">A manutenção do Kodi num só sítio: vídeos das fontes que a biblioteca não reconheceu, filmes repetidos, atualizar e limpar a biblioteca, limpeza de miniaturas e pacotes, acerto de legendas (mover ou sincronizar com o que está a ser dito, incluindo legendas que se atrasam), definições, add-ons e dados dos add-ons passados de um Kodi para outro com um código e os erros do log do Kodi.</description>
+    <platform>all</platform>
+    <license>GPL-3.0-only</license>
+    <source>https://github.com/5-star/plugin.program.mykodi</source>
+    <news>1.0.0
+- Library: videos in the sources that are not in the library, duplicate movies, update and clean the library
+- Identify an unrecognised movie or TV show (IMDb / TMDb / TheTVDB search, id or link): writes an .nfo and scans the folder
+- Clean-up: unused, missing and old thumbnails; downloaded add-on packages
+- Subtitles: move by some seconds or sync with what is being said in the playing video (two points also fix the speed); the original is kept
+- Settings between Kodis with a code: Kodi settings, each configuration file, keymaps, and the chosen add-ons and their data
+- Errors of Kodi's log</news>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+  </extension>
+</addon>
+
 <addon id="plugin.video.last_played" name="Last Played" version="7.1.4" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
