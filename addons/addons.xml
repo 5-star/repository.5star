@@ -53,7 +53,7 @@
 	</extension>
 </addon>
 
-<addon id="plugin.program.mykodi" name="myKodi" version="1.0.0" provider-name="Luis Rodrigues">
+<addon id="plugin.program.mykodi" name="myKodi" version="1.0.1" provider-name="Luis Rodrigues">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -68,7 +68,13 @@
     <platform>all</platform>
     <license>GPL-3.0-only</license>
     <source>https://github.com/5-star/plugin.program.mykodi</source>
-    <news>1.0.0
+    <news>1.0.1
+- Identify a TV show: the show gets an episode guide from its ids and its folder is scanned again, so all its episodes are found; an existing .nfo is kept as .mykodi-orig
+- Library: TV shows without an episode guide (shows added from an .nfo without one never get new episodes), fixed in one step
+- Lists of videos not in the library and duplicates in a full-width window, with the whole path
+- Settings: test buttons for the TMDb and TheTVDB keys
+
+1.0.0
 - Library: videos in the sources that are not in the library, duplicate movies, update and clean the library
 - Identify an unrecognised movie or TV show (IMDb / TMDb / TheTVDB search, id or link): writes an .nfo and scans the folder
 - Clean-up: unused, missing and old thumbnails; downloaded add-on packages
