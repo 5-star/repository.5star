@@ -179,7 +179,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.1.6" provider-name="Luis Rodrigues">
+<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.1.7" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -210,7 +210,10 @@
 		<license>GPL-3.0-only</license>
 		<website>https://www.starmovies.org</website>
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
-		<news>7.1.6
+		<news>7.1.7
+- Discover in the main menu: Birthdays today and Memory lane, as on the site's home page, with "Another day..."
+
+7.1.6
 - TV shows keep their furthest watched episode on the site (by season / episode, not by when it was watched): each episode watched sends the show with it; send / receive / compare use it (receiving marks every episode up to it)
 
 7.1.5
