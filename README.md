@@ -7,7 +7,7 @@ Kodi repository for the 5 Star addons:
 | Star Movies (`plugin.video.starmovies.org`) | 7.1.4 | 20+ |
 | Clean Remove (`context.clean_remove`) | 7.8.0 | 20+ |
 | AutoSRT (`service.autoSRT`) | 7.1.1 | 20+ |
-| myIPTV (`plugin.video.myIPTV`) | 1.20.0 | 19+ |
+| myIPTV (`plugin.video.myIPTV`) | 1.20.1 | 19+ |
 | myKodi (`plugin.program.mykodi`) | 1.0.0 | 19+ |
 
 > [!IMPORTANT]
