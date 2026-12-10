@@ -53,12 +53,20 @@
 	</extension>
 </addon>
 
-<addon id="plugin.program.mykodi" name="myKodi" version="1.0.1" provider-name="Luis Rodrigues">
+<addon id="plugin.program.mykodi" name="myKodi" version="1.0.2" provider-name="Luis Rodrigues">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
   <extension point="xbmc.python.pluginsource" library="default.py">
     <provides>executable</provides>
+  </extension>
+  <extension point="kodi.context.item">
+    <menu id="kodi.core.main">
+      <item library="context_subtitles.py">
+        <label>30190</label>
+        <visible>String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,episode)</visible>
+      </item>
+    </menu>
   </extension>
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">Maintenance tools for Kodi</summary>
@@ -68,7 +76,13 @@
     <platform>all</platform>
     <license>GPL-3.0-only</license>
     <source>https://github.com/5-star/plugin.program.mykodi</source>
-    <news>1.0.1
+    <news>1.0.2
+- Identify: results in a full-width window with the cover, the year and the main actors (a TV show's whole cast on TMDb)
+- Subtitle timing from the context menu of a movie or an episode, with the subtitles next to it (no file browsing)
+- Duplicates: check again; bonus material (Extras folders) and the numbered parts of one film are not counted
+- Videos not in the library: folders with a .nomedia file are left out, as Kodi does
+
+1.0.1
 - Identify a TV show: the show gets an episode guide from its ids and its folder is scanned again, so all its episodes are found; an existing .nfo is kept as .mykodi-orig
 - Library: TV shows without an episode guide (shows added from an .nfo without one never get new episodes), fixed in one step
 - Lists of videos not in the library and duplicates in a full-width window, with the whole path
@@ -165,7 +179,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.1.4" provider-name="Luis Rodrigues">
+<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.1.5" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -196,7 +210,10 @@
 		<license>GPL-3.0-only</license>
 		<website>https://www.starmovies.org</website>
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
-		<news>7.1.4
+		<news>7.1.5
+- Settings at the end of the main menu
+
+7.1.4
 - Lists of the people you follow (and the news): the year is shown after each title and the titles are sorted newest first (by release date, else by year) within each page
 
 7.1.3
