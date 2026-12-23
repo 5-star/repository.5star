@@ -182,15 +182,20 @@
   </extension>
 </addon>
 
-<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.1.8" provider-name="Luis Rodrigues">
+<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.2.0" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
+		<import addon="plugin.video.youtube" optional="true"/>
 	</requires>
 	<extension point="xbmc.python.pluginsource" library="addon.py">
 		<provides>video</provides>
 	</extension>
 	<extension point="kodi.context.item">
 		<menu id="kodi.core.main">
+			<item library="context_info.py">
+				<label>30400</label>
+				<visible>[String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode)] + !String.IsEqual(ListItem.Label,..)</visible>
+			</item>
 			<item library="context.py">
 				<label>30120</label>
 				<visible>[String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)] + !String.StartsWith(Container.FolderPath,plugin://plugin.video.starmovies.org)</visible>
@@ -206,14 +211,17 @@
 		<summary lang="en_GB">Star Movies</summary>
 		<summary lang="pt_PT">Star Movies</summary>
 		<summary lang="pt_BR">Star Movies</summary>
-		<description lang="en_GB">Your www.starmovies.org lists in Kodi. Play what you already have in the library, open the rest in TMDb Helper, rate titles, mark them as watched and register automatically what you watch, from the library or any addon.</description>
-		<description lang="pt_PT">As suas listas de www.starmovies.org no Kodi. Reproduza o que já tem na biblioteca, abra o resto no TMDb Helper, avalie títulos, marque-os como vistos e registe automaticamente o que vê, da biblioteca ou de qualquer addon.</description>
-		<description lang="pt_BR">Suas listas de www.starmovies.org no Kodi. Reproduza o que já tem na biblioteca, abra o resto no TMDb Helper, avalie títulos, marque como assistidos e registre automaticamente o que assiste, da biblioteca ou de qualquer addon.</description>
+		<description lang="en_GB">Your www.starmovies.org lists in Kodi. Play what you already have in the library, open the rest in TMDb Helper, rate titles, mark them as watched and register automatically what you watch, from the library or any addon. In the context menu, "StarMovies: Info" shows the page of the title and of its people: cast, crew, videos, pictures and filmography.</description>
+		<description lang="pt_PT">As suas listas de www.starmovies.org no Kodi. Reproduza o que já tem na biblioteca, abra o resto no TMDb Helper, avalie títulos, marque-os como vistos e registe automaticamente o que vê, da biblioteca ou de qualquer addon. No menu de contexto, "StarMovies: Informação" mostra a página do título e das pessoas: elenco, equipa, vídeos, fotos e filmografia.</description>
+		<description lang="pt_BR">Suas listas de www.starmovies.org no Kodi. Reproduza o que já tem na biblioteca, abra o resto no TMDb Helper, avalie títulos, marque como assistidos e registre automaticamente o que assiste, da biblioteca ou de qualquer addon. No menu de contexto, "StarMovies: Informação" mostra a página do título e das pessoas: elenco, equipe, vídeos, fotos e filmografia.</description>
 		<platform>all</platform>
 		<license>GPL-3.0-only</license>
 		<website>https://www.starmovies.org</website>
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
-		<news>7.1.8
+		<news>7.2.0
+- Context menu "StarMovies: Info" on movies, TV shows, seasons and episodes: the StarMovies page of the title (backdrop, poster, plot, IMDb rating, director, cast, crew, videos, fanart, posters), the page of each person (photos, biography, filmography with the titles in the Kodi library highlighted), pictures in a lightbox and trailers played with the YouTube add-on
+
+7.1.8
 - Birthdays today and Memory lane show why each one is there, as on the site ("faz 66 anos", "estreou há 27 anos", "há 10 anos: Óscares")
 
 7.1.7
