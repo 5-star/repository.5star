@@ -182,7 +182,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.2.0" provider-name="Luis Rodrigues">
+<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.2.1" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 		<import addon="plugin.video.youtube" optional="true"/>
@@ -194,15 +194,15 @@
 		<menu id="kodi.core.main">
 			<item library="context_info.py">
 				<label>30400</label>
-				<visible>[String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode)] + !String.IsEqual(ListItem.Label,..)</visible>
+				<visible>[String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.DBTYPE,episode)] + !String.IsEqual(ListItem.Label,..) + !String.IsEqual(Window(Home).Property(starmovies.ctx.info),off)</visible>
 			</item>
 			<item library="context.py">
 				<label>30120</label>
-				<visible>[String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)] + !String.StartsWith(Container.FolderPath,plugin://plugin.video.starmovies.org)</visible>
+				<visible>[String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)] + !String.StartsWith(Container.FolderPath,plugin://plugin.video.starmovies.org) + !String.IsEqual(Window(Home).Property(starmovies.ctx.rate),off)</visible>
 			</item>
 			<item library="context_lists.py">
 				<label>30179</label>
-				<visible>[String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)] + !String.StartsWith(Container.FolderPath,plugin://plugin.video.starmovies.org)</visible>
+				<visible>[String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)] + !String.StartsWith(Container.FolderPath,plugin://plugin.video.starmovies.org) + !String.IsEqual(Window(Home).Property(starmovies.ctx.lists),off)</visible>
 			</item>
 		</menu>
 	</extension>
@@ -218,7 +218,10 @@
 		<license>GPL-3.0-only</license>
 		<website>https://www.starmovies.org</website>
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
-		<news>7.2.0
+		<news>7.2.1
+- Settings: a new "Context menu" section turns each StarMovies context menu item on or off (all on by default); Send and Receive explain what they do
+
+7.2.0
 - Context menu "StarMovies: Info" on movies, TV shows, seasons and episodes: the StarMovies page of the title (backdrop, poster, plot, IMDb rating, director, cast, crew, videos, fanart, posters), the page of each person (photos, biography, filmography with the titles in the Kodi library highlighted), pictures in a lightbox and trailers played with the YouTube add-on
 
 7.1.8
