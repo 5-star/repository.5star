@@ -185,7 +185,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.2.1" provider-name="Luis Rodrigues">
+<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.2.2" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 		<import addon="plugin.video.youtube" optional="true"/>
@@ -221,7 +221,10 @@
 		<license>GPL-3.0-only</license>
 		<website>https://www.starmovies.org</website>
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
-		<news>7.2.1
+		<news>7.2.2
+- StarMovies: Info opens faster: the Kodi library is looked up in the addon's local copy of it instead of being read whole each time, a person and their titles are asked of the site at the same time, and the small pictures are loaded in a lighter size
+
+7.2.1
 - Settings: a new "Context menu" section turns each StarMovies context menu item on or off (all on by default); Send and Receive explain what they do
 
 7.2.0
