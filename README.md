@@ -9,6 +9,8 @@ Kodi repository for the 5 Star addons:
 | AutoSRT (`service.autoSRT`) | 7.1.1 | 20+ |
 | myIPTV (`plugin.video.myIPTV`) | 1.20.4 | 19+ |
 | myKodi (`plugin.program.mykodi`) | 1.1.0 | 19+ |
+| MyMovieScraper (`metadata.mymoviescraper`) | 1.0.0 | 21+ |
+| MyTvScraper (`metadata.mytvscraper`) | 1.0.0 | 21+ |
 
 > [!IMPORTANT]
 > **Using Kodi 20, 21 or 22 and no updates appear?** Reinstall the repository once — see

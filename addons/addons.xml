@@ -56,6 +56,58 @@
 	</extension>
 </addon>
 
+<addon id="metadata.mymoviescraper" name="MyMovieScraper" version="1.0.0" provider-name="Luis Rodrigues">
+  <requires>
+    <import addon="xbmc.metadata" version="2.1.0"/>
+    <import addon="xbmc.python" version="3.0.1"/>
+    <import addon="metadata.themoviedb.org.python" version="4.0.0"/>
+  </requires>
+  <extension point="xbmc.metadata.scraper.movies" library="python/main.py"/>
+  <extension point="xbmc.addon.metadata">
+    <reuselanguageinvoker>true</reuselanguageinvoker>
+    <summary lang="en_GB">Kodi's official TMDb scraper for movies, with the title in the original language or in English</summary>
+    <summary lang="pt_PT">O scraper oficial do TMDb para filmes, com o título na língua original ou em inglês</summary>
+    <description lang="en_GB">Movies made in the languages chosen in the settings keep their original title; all the others get the English one. Everything else (search, plot, cast, pictures, ratings...) is Kodi's official scraper, The Movie Database Python, with its own settings.</description>
+    <description lang="pt_PT">Os filmes feitos nas línguas escolhidas nas definições ficam com o título original; todos os outros com o título em inglês. Tudo o resto (pesquisa, sinopse, elenco, imagens, classificações...) é o scraper oficial do Kodi, The Movie Database Python, com as definições dele.</description>
+    <disclaimer lang="en_GB">This product uses the TMDb API but is not endorsed or certified by TMDb.</disclaimer>
+    <disclaimer lang="pt_PT">Este produto usa a API do TMDb mas não é aprovado nem certificado pelo TMDb.</disclaimer>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <source>https://github.com/5-star/metadata.mymoviescraper</source>
+    <news>1.0.0
+- First version</news>
+    <assets>
+      <icon>resources/icon.png</icon>
+    </assets>
+  </extension>
+</addon>
+
+<addon id="metadata.mytvscraper" name="MyTvScraper" version="1.0.0" provider-name="Luis Rodrigues">
+  <requires>
+    <import addon="xbmc.metadata" version="2.1.0"/>
+    <import addon="xbmc.python" version="3.0.1"/>
+    <import addon="metadata.tvshows.themoviedb.org.python" version="1.7.15"/>
+  </requires>
+  <extension point="xbmc.metadata.scraper.tvshows" library="main.py" cachepersistence="00:15"/>
+  <extension point="xbmc.addon.metadata">
+    <reuselanguageinvoker>true</reuselanguageinvoker>
+    <summary lang="en_GB">Kodi's official TMDb scraper for TV shows, with the title in the original language or in English</summary>
+    <summary lang="pt_PT">O scraper oficial do TMDb para séries, com o título na língua original ou em inglês</summary>
+    <description lang="en_GB">TV shows made in the languages chosen in the settings keep their original title; all the others get the English one. Everything else (search, plot, cast, pictures, ratings...) is Kodi's official scraper, TMDb TV Shows, with its own settings.</description>
+    <description lang="pt_PT">As séries feitas nas línguas escolhidas nas definições ficam com o título original; todas as outras com o título em inglês. Tudo o resto (pesquisa, sinopse, elenco, imagens, classificações...) é o scraper oficial do Kodi, TMDb TV Shows, com as definições dele.</description>
+    <disclaimer lang="en_GB">This product uses the TMDb API but is not endorsed or certified by TMDb.</disclaimer>
+    <disclaimer lang="pt_PT">Este produto usa a API do TMDb mas não é aprovado nem certificado pelo TMDb.</disclaimer>
+    <platform>all</platform>
+    <license>GPL-3.0-or-later</license>
+    <source>https://github.com/5-star/metadata.mytvscraper</source>
+    <news>1.0.0
+- First version</news>
+    <assets>
+      <icon>resources/icon.png</icon>
+    </assets>
+  </extension>
+</addon>
+
 <addon id="plugin.program.mykodi" name="myKodi" version="1.1.0" provider-name="Luis Rodrigues">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
@@ -90,6 +142,9 @@
 - Results of a movie search: the director and the length too (with a TMDb key), and the length of the file to compare
 - Duplicate movies: remove one from the library, or delete it with Clean Remove
 - Context menu of a movie: choose the right movie, also when nothing in the name tells it is wrong; the folder and the files can be renamed after it
+- Play, in the lists: when the video ends or is stopped, the list comes back at the same line
+- Differences between Kodi and StarMovies: a movie that is only in Kodi no longer comes back after it is confirmed as the right one; the wrong one leaves StarMovies when the right one is chosen
+- Library: movie titles, the original one for movies in Portuguese, English, Italian, French or Spanish and the English one for all the others (with a TMDb key); the MyMovieScraper add-on does the same for new movies
 
 1.0.4
 - Videos not in the library: the same on local disks and on shares (smb://, nfs://, \\server\share), also when one side has the user:password@ or %-escapes in the path and the other not; the .nomedia check stops at the share
