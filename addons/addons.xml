@@ -138,7 +138,7 @@
     <source>https://github.com/5-star/plugin.program.mykodi</source>
     <news>1.1.0
 - Movies and episodes whose file is gone (deleted, moved or renamed) leave the library on their own, when Kodi starts and after each scan; what was watched goes to the same title in its new place. It can be turned off in the settings
-- Differences between Kodi and StarMovies: when the movie of Kodi is confirmed as the right one, it asks to take the wrong one out of StarMovies; the whole path of the folder and file is shown
+- Differences between Kodi and StarMovies: when the movie of Kodi is confirmed as the right one, it asks to take the wrong one out of StarMovies; the whole path of the folder and file is shown; the right TV show can be chosen too, by name or by an id or link of IMDb, TMDb or TheTVDB
 - Renaming: the title is asked to the scraper of the source first, also when Kodi or the .nfo has an old one, and the .nfo gets it
 - Renaming a movie whose title ends with the article: "Strada, La (1954)" for the folder, "La Strada (1954)" for the files; the folder starts with a capital letter
 - Library: movies that Kodi seems to have taken for another one (the name or the year of the folder and file do not match), with the title and ids in Kodi and in TMDb / IMDb, to choose the right one; what the folder has of the wrong one (.nfo, pictures, actors, trailers) is replaced, never the video or the subtitles; with Star Movies, the pages of both; with Clean Remove, delete the movie
