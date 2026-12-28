@@ -56,11 +56,12 @@
 	</extension>
 </addon>
 
-<addon id="metadata.mymoviescraper" name="MyMovieScraper" version="1.0.0" provider-name="Luis Rodrigues">
+<addon id="metadata.mymoviescraper" name="MyMovieScraper" version="1.0.1" provider-name="Luis Rodrigues">
   <requires>
     <import addon="xbmc.metadata" version="2.1.0"/>
     <import addon="xbmc.python" version="3.0.1"/>
     <import addon="metadata.themoviedb.org.python" version="4.0.0"/>
+    <import addon="script.module.imdbratings" version="1.0.0"/>
   </requires>
   <extension point="xbmc.metadata.scraper.movies" library="python/main.py"/>
   <extension point="xbmc.addon.metadata">
@@ -74,7 +75,13 @@
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
     <source>https://github.com/5-star/metadata.mymoviescraper</source>
-    <news>1.0.0
+    <news>1.0.1
+- Works in Kodi: 1.0.0 did not ask for an add-on that it needs
+- The article goes to the end of the title: "Strada, La", "Leopard, The" (The, A, An, La, Le, Les)
+- Symbols in the title are written: "I Heart Huckabees", "Alien 3"
+- Movies without an English title in TMDb get it from the alternative titles when two countries agree
+
+1.0.0
 - First version</news>
     <assets>
       <icon>resources/icon.png</icon>
@@ -82,7 +89,7 @@
   </extension>
 </addon>
 
-<addon id="metadata.mytvscraper" name="MyTvScraper" version="1.0.0" provider-name="Luis Rodrigues">
+<addon id="metadata.mytvscraper" name="MyTvScraper" version="1.0.1" provider-name="Luis Rodrigues">
   <requires>
     <import addon="xbmc.metadata" version="2.1.0"/>
     <import addon="xbmc.python" version="3.0.1"/>
@@ -100,7 +107,13 @@
     <platform>all</platform>
     <license>GPL-3.0-or-later</license>
     <source>https://github.com/5-star/metadata.mytvscraper</source>
-    <news>1.0.0
+    <news>1.0.1
+- The article goes to the end of the title: "Strada, La", "Leopard, The" (The, A, An, La, Le, Les)
+- Symbols in the title are written: a heart is "Heart", a superscript three is "3"
+- TV shows without an English title in TMDb get it from the alternative titles when two countries agree
+- A show that TMDb does not have no longer gives an error at each start of Kodi
+
+1.0.0
 - First version</news>
     <assets>
       <icon>resources/icon.png</icon>
@@ -108,7 +121,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.program.mykodi" name="myKodi" version="1.1.0" provider-name="Luis Rodrigues">
+<addon id="plugin.program.mykodi" name="myKodi" version="1.1.1" provider-name="Luis Rodrigues">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -136,9 +149,13 @@
     <platform>all</platform>
     <license>GPL-3.0-only</license>
     <source>https://github.com/5-star/plugin.program.mykodi</source>
-    <news>1.1.0
+    <news>1.1.1
+- Differences between Kodi and StarMovies: the right TV show can be chosen too, by name or by an id or link of IMDb, TMDb or TheTVDB
+- Differences between Kodi and StarMovies: a title that is only in StarMovies is no longer hidden behind another one with a similar name
+
+1.1.0
 - Movies and episodes whose file is gone (deleted, moved or renamed) leave the library on their own, when Kodi starts and after each scan; what was watched goes to the same title in its new place. It can be turned off in the settings
-- Differences between Kodi and StarMovies: when the movie of Kodi is confirmed as the right one, it asks to take the wrong one out of StarMovies; the whole path of the folder and file is shown; the right TV show can be chosen too, by name or by an id or link of IMDb, TMDb or TheTVDB
+- Differences between Kodi and StarMovies: when the movie of Kodi is confirmed as the right one, it asks to take the wrong one out of StarMovies; the whole path of the folder and file is shown
 - Renaming: the title is asked to the scraper of the source first, also when Kodi or the .nfo has an old one, and the .nfo gets it
 - Renaming a movie whose title ends with the article: "Strada, La (1954)" for the folder, "La Strada (1954)" for the files; the folder starts with a capital letter
 - Library: movies that Kodi seems to have taken for another one (the name or the year of the folder and file do not match), with the title and ids in Kodi and in TMDb / IMDb, to choose the right one; what the folder has of the wrong one (.nfo, pictures, actors, trailers) is replaced, never the video or the subtitles; with Star Movies, the pages of both; with Clean Remove, delete the movie
@@ -259,7 +276,30 @@
   </extension>
 </addon>
 
-<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.3.0" provider-name="Luis Rodrigues">
+<addon id="plugin.video.mysearch" name="MySearch" version="1.0.0" provider-name="Luis Rodrigues">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>video</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Search the video library, with every context menu</summary>
+    <summary lang="pt_PT">Pesquisa na biblioteca de vídeos, com todos os menus de contexto</summary>
+    <description lang="en_GB">Finds movies, TV shows and episodes by title, and movies and TV shows by actor or director. The results have the context menus of the library, those of Kodi and those of the other addons, and what was already watched is always found: the "hide watched" of the movies and TV shows does not count here.</description>
+    <description lang="pt_PT">Encontra filmes, séries e episódios pelo título, e filmes e séries pelo ator ou realizador. Os resultados têm os menus de contexto da biblioteca, os do Kodi e os dos outros addons, e o que já foi visto aparece sempre: o "ocultar vistos" dos filmes e das séries não conta aqui.</description>
+    <platform>all</platform>
+    <license>GPL-3.0-only</license>
+    <source>https://github.com/5-star/plugin.video.mysearch</source>
+    <news>1.0.0
+- First version</news>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+  </extension>
+</addon>
+
+<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.3.1" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 		<import addon="plugin.video.youtube" optional="true"/>
@@ -299,7 +339,10 @@
 		<license>GPL-3.0-only</license>
 		<website>https://www.starmovies.org</website>
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
-		<news>7.3.0
+		<news>7.3.1
+- Follows the new library of StarMovies, which is no longer kept as lists: Movies and Shows in the menu, "In my library" in the lists of a title and "Library" in the information of titles and people
+
+7.3.0
 - Settings, Library: send your Kodi library to StarMovies (movies and episodes with the path of the file, video and audio details and subtitles), now or automatically when something is added, changed or removed (only the differences are sent); off until you turn it on
 - What Kodi does not know is read from the header of the files: size, bitrate, names and languages of the tracks, format of the subtitles, HDR; the language of subtitle files is recognised by their text
 - Titles without IMDb id: choose the right one from similar titles
