@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
 
-<addon id="context.clean_remove" name="Clean Remove" version="7.8.0" provider-name="Luis Rodrigues">
+<addon id="context.clean_remove" name="Clean Remove" version="7.9.0" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -28,7 +28,10 @@
 		<platform>all</platform>
 		<license>GPL-3.0-only</license>
 		<source>https://github.com/5-star/context.clean_remove</source>
-		<news>7.8.0
+		<news>7.9.0
+- Other add-ons can ask for the Clean Remove of a library movie (used by myKodi)
+
+7.8.0
 - PlexKodiConnect (addon paths): the Plex file (D:\Filmes\...) is mapped to the network share of the Plex PC (smb://server/Filmes/...) and the usual check list is shown; afterwards the item is removed from Plex too. If the share cannot be reached, Plex deletes the item after a confirmation
 
 7.7.0
@@ -53,7 +56,7 @@
 	</extension>
 </addon>
 
-<addon id="plugin.program.mykodi" name="myKodi" version="1.0.4" provider-name="Luis Rodrigues">
+<addon id="plugin.program.mykodi" name="myKodi" version="1.1.0" provider-name="Luis Rodrigues">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -66,17 +69,29 @@
         <label>30190</label>
         <visible>String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,episode)</visible>
       </item>
+      <item library="context_rematch.py">
+        <label>30199</label>
+        <visible>String.IsEqual(ListItem.DBTYPE,movie) + !String.IsEmpty(ListItem.DBID)</visible>
+      </item>
     </menu>
   </extension>
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">Maintenance tools for Kodi</summary>
     <summary lang="pt_PT">Ferramentas de manutenção do Kodi</summary>
-    <description lang="en_GB">Kodi maintenance in one place: videos in the sources that the library did not recognise, duplicate movies, library update and clean, thumbnail and package clean-up, subtitle timing (move or sync with what is being said, drift included), settings, add-ons and add-on data passed from one Kodi to another with a code and the errors of Kodi's log.</description>
-    <description lang="pt_PT">A manutenção do Kodi num só sítio: vídeos das fontes que a biblioteca não reconheceu, filmes repetidos, atualizar e limpar a biblioteca, limpeza de miniaturas e pacotes, acerto de legendas (mover ou sincronizar com o que está a ser dito, incluindo legendas que se atrasam), definições, add-ons e dados dos add-ons passados de um Kodi para outro com um código e os erros do log do Kodi.</description>
+    <description lang="en_GB">Kodi maintenance in one place: videos in the sources that the library did not recognise, duplicate movies, movies taken for another one, library update and clean, thumbnail and package clean-up, subtitle timing (move or sync with what is being said, drift included), settings, add-ons and add-on data passed from one Kodi to another with a code and the errors of Kodi's log.</description>
+    <description lang="pt_PT">A manutenção do Kodi num só sítio: vídeos das fontes que a biblioteca não reconheceu, filmes repetidos, filmes trocados por outros, atualizar e limpar a biblioteca, limpeza de miniaturas e pacotes, acerto de legendas (mover ou sincronizar com o que está a ser dito, incluindo legendas que se atrasam), definições, add-ons e dados dos add-ons passados de um Kodi para outro com um código e os erros do log do Kodi.</description>
     <platform>all</platform>
     <license>GPL-3.0-only</license>
     <source>https://github.com/5-star/plugin.program.mykodi</source>
-    <news>1.0.4
+    <news>1.1.0
+- Library: movies that Kodi seems to have taken for another one (the name or the year of the folder and file do not match), with the title and ids in Kodi and in TMDb / IMDb, to choose the right one; what the folder has of the wrong one (.nfo, pictures, actors, trailers) is replaced, never the video or the subtitles; with Star Movies, the pages of both; with Clean Remove, delete the movie
+- Library: videos in the library that are not in the sources (the file is gone, or its folder is no longer a source), to remove them from the library
+- Library: differences between Kodi and StarMovies (with that add-on), also movies taken for another one with the same name and year, by the length of the file, and how to solve each one
+- Results of a movie search: the director and the length too (with a TMDb key), and the length of the file to compare
+- Duplicate movies: remove one from the library, or delete it with Clean Remove
+- Context menu of a movie: choose the right movie, also when nothing in the name tells it is wrong; the folder and the files can be renamed after it
+
+1.0.4
 - Videos not in the library: the same on local disks and on shares (smb://, nfs://, \\server\share), also when one side has the user:password@ or %-escapes in the path and the other not; the .nomedia check stops at the share
 
 1.0.3
@@ -185,7 +200,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.2.2" provider-name="Luis Rodrigues">
+<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.3.0" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 		<import addon="plugin.video.youtube" optional="true"/>
@@ -207,6 +222,10 @@
 				<label>30179</label>
 				<visible>[String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow)] + !String.StartsWith(Container.FolderPath,plugin://plugin.video.starmovies.org) + !String.IsEqual(Window(Home).Property(starmovies.ctx.lists),off)</visible>
 			</item>
+			<item library="context_subtitles.py">
+				<label>30483</label>
+				<visible>[String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,episode)] + !String.IsEmpty(ListItem.DBID) + !String.StartsWith(Container.FolderPath,plugin://plugin.video.starmovies.org) + !String.IsEqual(Window(Home).Property(starmovies.ctx.subs),off)</visible>
+			</item>
 		</menu>
 	</extension>
 	<extension point="xbmc.service" library="service.py" />
@@ -221,7 +240,14 @@
 		<license>GPL-3.0-only</license>
 		<website>https://www.starmovies.org</website>
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
-		<news>7.2.2
+		<news>7.3.0
+- Settings, Library: send your Kodi library to StarMovies (movies and episodes with the path of the file, video and audio details and subtitles), now or automatically when something is added, changed or removed (only the differences are sent); off until you turn it on
+- What Kodi does not know is read from the header of the files: size, bitrate, names and languages of the tracks, format of the subtitles, HDR; the language of subtitle files is recognised by their text
+- Titles without IMDb id: choose the right one from similar titles
+- After sending everything, the titles of the site that are not in Kodi are listed, all marked: unmark one to remove it from the site
+- Context menu "StarMovies: Subtitles" on movies and episodes: say whether each subtitle is in sync, out of sync or unknown; the site shows it
+
+7.2.2
 - StarMovies: Info opens faster: the Kodi library is looked up in the addon's local copy of it instead of being read whole each time, a person and their titles are asked of the site at the same time, and the small pictures are loaded in a lighter size
 
 7.2.1
