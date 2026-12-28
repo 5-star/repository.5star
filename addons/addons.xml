@@ -115,6 +115,7 @@
   <extension point="xbmc.python.pluginsource" library="default.py">
     <provides>executable</provides>
   </extension>
+  <extension point="xbmc.service" library="service.py"/>
   <extension point="kodi.context.item">
     <menu id="kodi.core.main">
       <item library="context_subtitles.py">
@@ -136,6 +137,10 @@
     <license>GPL-3.0-only</license>
     <source>https://github.com/5-star/plugin.program.mykodi</source>
     <news>1.1.0
+- Movies and episodes whose file is gone (deleted, moved or renamed) leave the library on their own, when Kodi starts and after each scan; what was watched goes to the same title in its new place. It can be turned off in the settings
+- Differences between Kodi and StarMovies: when the movie of Kodi is confirmed as the right one, it asks to take the wrong one out of StarMovies; the whole path of the folder and file is shown
+- Renaming: the title is asked to the scraper of the source first, also when Kodi or the .nfo has an old one, and the .nfo gets it
+- Renaming a movie whose title ends with the article: "Strada, La (1954)" for the folder, "La Strada (1954)" for the files; the folder starts with a capital letter
 - Library: movies that Kodi seems to have taken for another one (the name or the year of the folder and file do not match), with the title and ids in Kodi and in TMDb / IMDb, to choose the right one; what the folder has of the wrong one (.nfo, pictures, actors, trailers) is replaced, never the video or the subtitles; with Star Movies, the pages of both; with Clean Remove, delete the movie
 - Library: videos in the library that are not in the sources (the file is gone, or its folder is no longer a source), to remove them from the library
 - Library: differences between Kodi and StarMovies (with that add-on), also movies taken for another one with the same name and year, by the length of the file, and how to solve each one
@@ -144,7 +149,6 @@
 - Context menu of a movie: choose the right movie, also when nothing in the name tells it is wrong; the folder and the files can be renamed after it
 - Play, in the lists: when the video ends or is stopped, the list comes back at the same line
 - Differences between Kodi and StarMovies: a movie that is only in Kodi no longer comes back after it is confirmed as the right one; the wrong one leaves StarMovies when the right one is chosen
-- Library: movie titles, the original one for movies in Portuguese, English, Italian, French or Spanish and the English one for all the others (with a TMDb key); the MyMovieScraper add-on does the same for new movies
 
 1.0.4
 - Videos not in the library: the same on local disks and on shares (smb://, nfs://, \\server\share), also when one side has the user:password@ or %-escapes in the path and the other not; the .nomedia check stops at the share
