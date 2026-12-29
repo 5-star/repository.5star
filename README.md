@@ -8,7 +8,7 @@ Kodi repository for the 5 Star addons:
 | Clean Remove (`context.clean_remove`) | 7.9.0 | 20+ |
 | AutoSRT (`service.autoSRT`) | 7.1.1 | 20+ |
 | myIPTV (`plugin.video.myIPTV`) | 1.20.4 | 19+ |
-| myKodi (`plugin.program.mykodi`) | 1.2.0 | 19+ |
+| myKodi (`plugin.program.mykodi`) | 1.2.1 | 19+ |
 | MyMovieScraper (`metadata.mymoviescraper`) | 1.0.1 | 21+ |
 | MyTvScraper (`metadata.mytvscraper`) | 1.0.1 | 21 only |
 | mySearch (`plugin.video.mysearch`) | 1.0.1 | 19+ |

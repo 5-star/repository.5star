@@ -121,7 +121,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.program.mykodi" name="myKodi" version="1.2.0" provider-name="Luis Rodrigues">
+<addon id="plugin.program.mykodi" name="myKodi" version="1.2.1" provider-name="Luis Rodrigues">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -149,7 +149,10 @@
     <platform>all</platform>
     <license>GPL-3.0-only</license>
     <source>https://github.com/5-star/plugin.program.mykodi</source>
-    <news>1.2.0
+    <news>1.2.1
+- Central settings: the whole path of the settings folder is shown, without the user and password of the share, which no longer go to the log or to the messages either
+
+1.2.0
 - Central settings: the add-ons and settings of all Kodis in a folder of the network. The Kodi that is the reference copies there, when asked, the add-ons and settings that changed; the others get from there, also when asked, only what is different
 - Settings between Kodis: the settings of the skin in use are applied too, and an add-on that has no device id yet no longer gets the one of the other Kodi
 
