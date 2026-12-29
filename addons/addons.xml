@@ -121,7 +121,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.program.mykodi" name="myKodi" version="1.1.1" provider-name="Luis Rodrigues">
+<addon id="plugin.program.mykodi" name="myKodi" version="1.1.2" provider-name="Luis Rodrigues">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -149,7 +149,13 @@
     <platform>all</platform>
     <license>GPL-3.0-only</license>
     <source>https://github.com/5-star/plugin.program.mykodi</source>
-    <news>1.1.1
+    <news>1.1.2
+- Lists (videos not in the library, movies taken for another one, differences between Kodi and StarMovies): what was ignored or said to be right can be shown again, in grey at the end, without losing the marks, and each one can be put back on its own
+- Movies taken for another one: a movie that TMDb / IMDb confirms for the name of its folder is no longer listed
+- Differences between Kodi and StarMovies: a movie that is right in Kodi is no longer paired with another one of a similar name; TV shows whose episodes are movies on StarMovies are understood
+- The options about episode guides of TV shows were removed
+
+1.1.1
 - Differences between Kodi and StarMovies: the right TV show can be chosen too, by name or by an id or link of IMDb, TMDb or TheTVDB
 - Differences between Kodi and StarMovies: a title that is only in StarMovies is no longer hidden behind another one with a similar name
 
@@ -299,7 +305,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.3.1" provider-name="Luis Rodrigues">
+<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.3.2" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 		<import addon="plugin.video.youtube" optional="true"/>
@@ -339,7 +345,12 @@
 		<license>GPL-3.0-only</license>
 		<website>https://www.starmovies.org</website>
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
-		<news>7.3.1
+		<news>7.3.2
+- Sending the library: a TV show without IMDb id whose episodes are movies on StarMovies is sent as those movies, and each episode gets its IMDb id in Kodi
+- After sending everything, only the counts are shown; the differences are seen and solved in myKodi
+- Settings: "Titles without IMDb id" was removed, as myKodi does it
+
+7.3.1
 - Follows the new library of StarMovies, which is no longer kept as lists: Movies and Shows in the menu, "In my library" in the lists of a title and "Library" in the information of titles and people
 
 7.3.0
