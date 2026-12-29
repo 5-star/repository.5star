@@ -317,7 +317,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.3.2" provider-name="Luis Rodrigues">
+<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.3.3" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 		<import addon="plugin.video.youtube" optional="true"/>
@@ -357,7 +357,13 @@
 		<license>GPL-3.0-only</license>
 		<website>https://www.starmovies.org</website>
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
-		<news>7.3.2
+		<news>7.3.3
+- An account has one library. Kodis that share a central database (MySQL) have the same one, and any of them may send it; a Kodi with another library gets an error, and by hand can take its place
+- What is sent is found by comparing Kodi with what StarMovies has, no longer with a list kept in each Kodi: a new Kodi with the same library sends nothing
+- The titles of a person start with who it is, and that line opens their page
+- The progress of the automatic sending says that the library is being sent
+
+7.3.2
 - Sending the library: a TV show without IMDb id whose episodes are movies on StarMovies is sent as those movies, and each episode gets its IMDb id in Kodi
 - After sending everything, only the counts are shown; the differences are seen and solved in myKodi
 - Settings: "Titles without IMDb id" was removed, as myKodi does it
