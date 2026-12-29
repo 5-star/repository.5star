@@ -121,7 +121,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.program.mykodi" name="myKodi" version="1.1.2" provider-name="Luis Rodrigues">
+<addon id="plugin.program.mykodi" name="myKodi" version="1.2.0" provider-name="Luis Rodrigues">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -149,7 +149,11 @@
     <platform>all</platform>
     <license>GPL-3.0-only</license>
     <source>https://github.com/5-star/plugin.program.mykodi</source>
-    <news>1.1.2
+    <news>1.2.0
+- Central settings: the add-ons and settings of all Kodis in a folder of the network. The Kodi that is the reference copies there, when asked, the add-ons and settings that changed; the others get from there, also when asked, only what is different
+- Settings between Kodis: the settings of the skin in use are applied too, and an add-on that has no device id yet no longer gets the one of the other Kodi
+
+1.1.2
 - Lists (videos not in the library, movies taken for another one, differences between Kodi and StarMovies): what was ignored or said to be right can be shown again, in grey at the end, without losing the marks, and each one can be put back on its own
 - Movies taken for another one: a movie that TMDb / IMDb confirms for the name of its folder is no longer listed
 - Differences between Kodi and StarMovies: a movie that is right in Kodi is no longer paired with another one of a similar name; TV shows whose episodes are movies on StarMovies are understood
