@@ -121,7 +121,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.program.mykodi" name="myKodi" version="1.2.1" provider-name="Luis Rodrigues">
+<addon id="plugin.program.mykodi" name="myKodi" version="1.2.2" provider-name="Luis Rodrigues">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -149,7 +149,11 @@
     <platform>all</platform>
     <license>GPL-3.0-only</license>
     <source>https://github.com/5-star/plugin.program.mykodi</source>
-    <news>1.2.1
+    <news>1.2.2
+- Central settings: the add-ons and settings go straight to the settings folder, no longer to a "myKodi" folder inside it
+- Central settings: a folder with the id of an add-on, put by hand in the settings folder (skin.name/1080i/..., for instance), has files that go over the ones of that add-on in the other Kodis
+
+1.2.1
 - Central settings: the whole path of the settings folder is shown, without the user and password of the share, which no longer go to the log or to the messages either
 
 1.2.0
@@ -317,7 +321,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.3.3" provider-name="Luis Rodrigues">
+<addon id="plugin.video.starmovies.org" name="Star Movies" version="7.3.4" provider-name="Luis Rodrigues">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 		<import addon="plugin.video.youtube" optional="true"/>
@@ -357,7 +361,10 @@
 		<license>GPL-3.0-only</license>
 		<website>https://www.starmovies.org</website>
 		<source>https://github.com/5-star/plugin.video.starmovies.org</source>
-		<news>7.3.3
+		<news>7.3.4
+- Automatic sending: nothing is shown while the library is compared with StarMovies; the progress only appears when something is different and goes, with how many
+
+7.3.3
 - An account has one library. Kodis that share a central database (MySQL) have the same one, and any of them may send it; a Kodi with another library gets an error, and by hand can take its place
 - What is sent is found by comparing Kodi with what StarMovies has, no longer with a list kept in each Kodi: a new Kodi with the same library sends nothing
 - The titles of a person start with who it is, and that line opens their page
