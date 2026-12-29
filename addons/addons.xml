@@ -286,7 +286,7 @@
   </extension>
 </addon>
 
-<addon id="plugin.video.mysearch" name="MySearch" version="1.0.0" provider-name="Luis Rodrigues">
+<addon id="plugin.video.mysearch" name="mySearch" version="1.0.1" provider-name="Luis Rodrigues">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -301,7 +301,12 @@
     <platform>all</platform>
     <license>GPL-3.0-only</license>
     <source>https://github.com/5-star/plugin.video.mysearch</source>
-    <news>1.0.0
+    <news>1.0.1
+- Check boxes to search in StarMovies too (with the Star Movies add-on connected to your account), and in the plots and biographies
+- The lists show the year, the duration, the rating and the genre
+- Actors and directors are found by whole words of the name: "jazz" no longer finds "Jazzie"
+
+1.0.0
 - First version</news>
     <assets>
       <icon>icon.png</icon>
