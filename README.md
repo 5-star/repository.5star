@@ -11,6 +11,7 @@ Kodi repository for the 5 Star addons:
 | myKodi (`plugin.program.mykodi`) | 1.2.2 | 19+ |
 | MyMovieScraper (`metadata.mymoviescraper`) | 1.0.1 | 21+ |
 | MyTvScraper (`metadata.mytvscraper`) | 1.0.1 | 21 only |
+| myMusicScraper (`metadata.mymusicscraper`) | 1.0.0 | 21+ |
 | mySearch (`plugin.video.mysearch`) | 1.0.1 | 19+ |
 
 > [!IMPORTANT]

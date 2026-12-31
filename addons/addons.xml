@@ -89,6 +89,28 @@
   </extension>
 </addon>
 
+<addon id="metadata.mymusicscraper" name="myMusicScraper" version="1.0.0" provider-name="Luis Rodrigues">
+  <requires>
+    <import addon="xbmc.metadata" version="2.1.0"/>
+    <import addon="xbmc.python" version="3.0.1"/>
+  </requires>
+  <extension point="xbmc.metadata.scraper.artists" library="main.py"/>
+  <extension point="xbmc.addon.metadata">
+    <reuselanguageinvoker>true</reuselanguageinvoker>
+    <summary lang="en_GB">Artist information and pictures from the folders of your own music</summary>
+    <summary lang="pt_PT">Informação e imagens dos artistas a partir das pastas da tua música</summary>
+    <description lang="en_GB">Reads artist.nfo, folder.jpg, fanart.jpg, clearlogo.png and banner.jpg from the folder of the artist in the music sources (Letter/Artist or Artist), also for the artists that Kodi does not find there by itself, because they share an album with another one. Uses nothing from the internet and changes nothing in the folders.</description>
+    <description lang="pt_PT">Lê artist.nfo, folder.jpg, fanart.jpg, clearlogo.png e banner.jpg da pasta do artista nas fontes de música (Letra/Artista ou Artista), também para os artistas que o Kodi não encontra lá sozinho, por terem um álbum em conjunto com outro. Não vai à internet e não altera nada nas pastas.</description>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <news>1.0.0
+- First version</news>
+    <assets>
+      <icon>resources/icon.png</icon>
+    </assets>
+  </extension>
+</addon>
+
 <addon id="metadata.mytvscraper" name="MyTvScraper" version="1.0.1" provider-name="Luis Rodrigues">
   <requires>
     <import addon="xbmc.metadata" version="2.1.0"/>
